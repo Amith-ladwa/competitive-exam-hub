@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Competitive Exam Hub</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-buttons a {
+            text-decoration: none;
+            color: white;
+            margin-left: 10px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: 1px solid #374151;
+        }
+
+        .nav-buttons .register {
+            background: #2563eb;
+            border: none;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 80px 7%;
+            background: linear-gradient(
+                135deg,
+                #111827,
+                #1d4ed8
+            );
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #dbeafe;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .start-btn {
+            background: white;
+            color: #1d4ed8;
+        }
+
+        .learn-btn {
+            border: 1px solid white;
+            color: white;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 60px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #6b7280;
+        }
+
+        /* FEATURE CARDS */
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.07);
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+            color: #1f2937;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* EXAM CATEGORIES */
+
+        .categories {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .category {
+            background: white;
+            padding: 22px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, 0.06);
+            text-decoration: none;
+            color: #1f2937;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-4px);
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* CTA */
+
+        .cta {
+            margin: 20px 7% 60px;
+            padding: 50px 30px;
+            text-align: center;
+            border-radius: 18px;
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            margin-bottom: 25px;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #1d4ed8;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-buttons a {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 60px 5%;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section {
+                padding: 45px 5%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Competitive <span>Exam Hub</span>
+        </div>
+
+        <div class="nav-buttons">
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="register">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Prepare Smarter.
+                <span>Achieve More.</span>
+            </h1>
+
+            <p>
+                Your complete platform for competitive exam
+                preparation. Study important topics, take mock
+                tests, track your progress and prepare with
+                confidence.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'register' %}"
+                   class="start-btn">
+                    🚀 Get Started
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="learn-btn">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>
+                Everything You Need
+            </h2>
+
+            <p>
+                Powerful tools for your exam preparation
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+
+            <a href="{% url 'study_material' %}"
+               class="card">
+
+                <div class="icon">
+                    📚
+                </div>
+
+                <h3>
+                    Study Material
+                </h3>
+
+                <p>
+                    Learn GK, History, Geography,
+                    Polity, Mathematics, Reasoning
+                    and more.
+                </p>
+
+            </a>
+
+
+            <a href="{% url 'mock_tests' %}"
+               class="card">
+
+                <div class="icon">
+                    📝
+                </div>
+
+                <h3>
+                    Mock Tests
+                </h3>
+
+                <p>
+                    Practice subject-wise tests
+                    and improve your exam performance.
+                </p>
+
+            </a>
+
+
+            <a href="{% url 'progress' %}"
+               class="card">
+
+                <div class="icon">
+                    📊
+                </div>
+
+                <h3>
+                    Track Progress
+                </h3>
+
+                <p>
+                    Monitor your scores, tests taken
+                    and average performance.
+                </p>
+
+            </a>
+
+
+            <a href="{% url 'leaderboard' %}"
+               class="card">
+
+                <div class="icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Leaderboard
+                </h3>
+
+                <p>
+                    Compare your performance with
+                    other students.
+                </p>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- EXAM CATEGORIES -->
+
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>
+                Popular Exam Categories
+            </h2>
+
+            <p>
+                Explore competitive exams
+            </p>
+
+        </div>
+
+
+        <div class="categories">
+
+
+            <a href="{% url 'exams' %}?category=UPSC"
+               class="category">
+                🇮🇳 UPSC
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=SSC"
+               class="category">
+                📋 SSC
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=Banking"
+               class="category">
+                🏦 Banking
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=Railway"
+               class="category">
+                🚆 Railway
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=Defence"
+               class="category">
+                🪖 Defence
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=State%20PSC"
+               class="category">
+                🏛️ State PSC
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=Entrance"
+               class="category">
+                🎓 Entrance
+            </a>
+
+
+            <a href="{% url 'exams' %}?category=Other"
+               class="category">
+                📖 Other Exams
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- VIEW ALL EXAMS -->
+
+    <section class="section">
+
+        <div class="section-title">
+
+            <h2>
+                Find Your Exam 🎯
+            </h2>
+
+            <p>
+                Search and explore available competitive exams.
+            </p>
+
+            <br>
+
+            <a href="{% url 'exams' %}"
+               style="
+               display:inline-block;
+               background:#2563eb;
+               color:white;
+               text-decoration:none;
+               padding:13px 25px;
+               border-radius:8px;
+               font-weight:bold;
+               ">
+                View All Exams
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="cta">
+
+        <h2>
+            Start Your Preparation Today 🚀
+        </h2>
+
+        <p>
+            Create your free account and begin
+            your competitive exam journey.
+        </p>
+
+        <a href="{% url 'register' %}">
+            Create Account
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 Competitive Exam Hub.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

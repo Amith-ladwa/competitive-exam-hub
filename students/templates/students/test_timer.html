@@ -1,0 +1,46 @@
+<script>
+    let timeLeft = 5 * 60;
+
+    const timer = document.getElementById("timer");
+    const form = document.getElementById("testForm");
+
+    const countdown = setInterval(function () {
+
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        seconds = seconds < 10
+            ? "0" + seconds
+            : seconds;
+
+        timer.textContent =
+            minutes + ":" + seconds;
+
+
+        if (timeLeft <= 30) {
+
+            timer.classList.add(
+                "timer-warning"
+            );
+
+        }
+
+
+        if (timeLeft <= 0) {
+
+            clearInterval(countdown);
+
+            timer.textContent = "00:00";
+
+            alert(
+                "⏰ Time is over! Your test will be submitted."
+            );
+
+            form.submit();
+
+        }
+
+        timeLeft--;
+
+    }, 1000);
+</script>

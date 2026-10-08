@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Competitive Exam Hub</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #111827,
+                #1d4ed8
+            );
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .home-link {
+            color: white;
+            text-decoration: none;
+            padding: 9px 15px;
+            border-radius: 7px;
+        }
+
+        .home-link:hover {
+            background: #374151;
+        }
+
+        /* REGISTER AREA */
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title .icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .title h1 {
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #6b7280;
+        }
+
+        /* ERRORS */
+
+        .error-box {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow:
+                0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        /* CAPTCHA */
+
+        .captcha-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .captcha-code {
+            background: #111827;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .captcha-box input {
+            flex: 1;
+        }
+
+        .captcha-help {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        /* BUTTON */
+
+        .register-button {
+            width: 100%;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .register-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* LOGIN */
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #6b7280;
+        }
+
+        .login-text a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .register-card {
+                padding: 28px 20px;
+            }
+
+            .captcha-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .captcha-code {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Competitive <span>Exam Hub</span>
+        </div>
+
+        <a href="{% url 'home' %}"
+           class="home-link">
+            ← Home
+        </a>
+
+    </nav>
+
+
+    <!-- REGISTER -->
+
+    <main class="container">
+
+        <div class="register-card">
+
+
+            <div class="title">
+
+                <div class="icon">
+                    🎓
+                </div>
+
+                <h1>
+                    Create Your Account
+                </h1>
+
+                <p>
+                    Start your competitive exam journey
+                </p>
+
+            </div>
+
+
+            <!-- FORM ERRORS -->
+
+            {% if form.errors %}
+
+                <div class="error-box">
+
+                    {% for field in form %}
+
+                        {% for error in field.errors %}
+
+                            <div>
+                                {{ error }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endfor %}
+
+
+                    {% for error in form.non_field_errors %}
+
+                        <div>
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="id_username">
+                        Username
+                    </label>
+
+                    {{ form.username }}
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="id_email">
+                        Email
+                    </label>
+
+                    {{ form.email }}
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="id_password">
+                        Password
+                    </label>
+
+                    {{ form.password }}
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="id_confirm_password">
+                        Confirm Password
+                    </label>
+
+                    {{ form.confirm_password }}
+
+                </div>
+
+
+                <!-- QUALIFICATION -->
+
+                <div class="form-group">
+
+                    <label for="id_qualification">
+                        Qualification
+                    </label>
+
+                    {{ form.qualification }}
+
+                </div>
+
+
+                <!-- CAPTCHA -->
+
+                <div class="form-group">
+
+                    <label for="id_captcha">
+                        CAPTCHA
+                    </label>
+
+                    <div class="captcha-box">
+
+                        <div class="captcha-code">
+                            EXAM25
+                        </div>
+
+                        {{ form.captcha }}
+
+                    </div>
+
+                    <div class="captcha-help">
+                        Enter the CAPTCHA shown above.
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-button">
+
+                    🚀 Create Account
+
+                </button>
+
+
+            </form>
+
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+                    Login here
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        © 2026 Competitive Exam Hub.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

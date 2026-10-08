@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Test Result - Competitive Exam Hub</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #08a9c7;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* RESULT BOX */
+
+        .result-box {
+            max-width: 500px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        /* EMOJI */
+
+        .emoji {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        /* TITLE */
+
+        h2 {
+            color: #087ea4;
+            margin: 10px 0 20px;
+            font-size: 26px;
+        }
+
+        /* SCORE */
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #08a9c7;
+            margin: 20px 0;
+        }
+
+        /* PERCENTAGE */
+
+        .percentage {
+            font-size: 21px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* STATUS */
+
+        .status {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .pass {
+            color: green;
+        }
+
+        .fail {
+            color: red;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #08a9c7;
+            padding: 13px;
+            border-radius: 7px;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: #087ea4;
+        }
+
+        /* DASHBOARD BUTTON */
+
+        .dashboard {
+            background: #087ea4;
+        }
+
+        .dashboard:hover {
+            background: #05657f;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px) {
+
+            .result-box {
+                margin: 30px 15px;
+                padding: 25px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .score {
+                font-size: 36px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
+
+    <header>
+
+        <h1>
+            🎯 Test Result
+        </h1>
+
+        <p>
+            Competitive Exam Hub
+        </p>
+
+    </header>
+
+
+    <!-- ========================= -->
+    <!-- RESULT -->
+    <!-- ========================= -->
+
+    <div class="result-box">
+
+
+        <!-- PASS / FAIL MESSAGE -->
+
+        {% if score >= 3 %}
+
+            <div class="emoji">
+                🎉
+            </div>
+
+            <h2>
+                Congratulations!
+            </h2>
+
+        {% else %}
+
+            <div class="emoji">
+                💪
+            </div>
+
+            <h2>
+                Keep Practicing!
+            </h2>
+
+        {% endif %}
+
+
+        <!-- SCORE -->
+
+        <div class="score">
+
+            {{ score }} / 5
+
+        </div>
+
+
+        <!-- PERCENTAGE -->
+
+        <div class="percentage">
+
+            {% if score == 0 %}
+                0%
+
+            {% elif score == 1 %}
+                20%
+
+            {% elif score == 2 %}
+                40%
+
+            {% elif score == 3 %}
+                60%
+
+            {% elif score == 4 %}
+                80%
+
+            {% elif score == 5 %}
+                100%
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PASS / FAIL -->
+
+        {% if score >= 3 %}
+
+            <div class="status pass">
+                ✅ PASS
+            </div>
+
+        {% else %}
+
+            <div class="status fail">
+                ❌ FAIL
+            </div>
+
+        {% endif %}
+
+
+        <!-- MOCK TEST BUTTON -->
+
+        <a href="{% url 'mock_tests' %}"
+           class="btn">
+
+            📝 Back to Mock Tests
+
+        </a>
+
+
+        <!-- DASHBOARD BUTTON -->
+
+        <a href="{% url 'dashboard' %}"
+           class="btn dashboard">
+
+            🏠 Back to Dashboard
+
+        </a>
+
+
+    </div>
+
+
+</body>
+
+</html>

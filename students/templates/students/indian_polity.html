@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Polity - Competitive Exam Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        header {
+            background: #08a9c7;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .top-section h2 {
+            color: #087ea4;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #087ea4;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .topic {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .topic h3 {
+            color: #087ea4;
+            margin-bottom: 15px;
+        }
+
+        .topic ul {
+            padding-left: 22px;
+        }
+
+        .topic li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .important {
+            background: #e8f8fb;
+            border-left: 5px solid #08a9c7;
+            padding: 15px;
+            border-radius: 6px;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #087ea4;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .top-section {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>⚖️ Indian Polity</h1>
+    <p>Competitive Exam Hub</p>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <h2>Indian Polity Study Material</h2>
+
+        <a href="{% url 'study_material' %}" class="back-btn">
+            ← Study Material
+        </a>
+    </div>
+
+    <div class="topic">
+        <h3>📜 Indian Constitution</h3>
+
+        <ul>
+            <li>The Constitution is the supreme law of India.</li>
+            <li>The Constitution was adopted on 26 November 1949.</li>
+            <li>It came into force on 26 January 1950.</li>
+            <li>India celebrates 26 January as Republic Day.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h3>🇮🇳 Fundamental Rights</h3>
+
+        <ul>
+            <li>Fundamental Rights are provided in Part III of the Constitution.</li>
+            <li>They protect important individual freedoms and rights.</li>
+            <li>The Constitution currently provides six Fundamental Rights.</li>
+            <li>Right to Equality is one of the Fundamental Rights.</li>
+            <li>Right to Freedom is one of the Fundamental Rights.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h3>🏛️ Parliament</h3>
+
+        <ul>
+            <li>The Parliament of India consists of the President and two Houses.</li>
+            <li>The two Houses are Lok Sabha and Rajya Sabha.</li>
+            <li>Lok Sabha is also known as the House of the People.</li>
+            <li>Rajya Sabha is also known as the Council of States.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h3>👨‍⚖️ President and Prime Minister</h3>
+
+        <ul>
+            <li>The President is the constitutional head of the Union.</li>
+            <li>The Prime Minister is the head of the Council of Ministers.</li>
+            <li>The President is the formal head of the Union executive.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h3>🗳️ Elections</h3>
+
+        <ul>
+            <li>The voting age in India is 18 years.</li>
+            <li>Lok Sabha elections are held through adult suffrage.</li>
+            <li>The Election Commission of India conducts elections according to constitutional provisions.</li>
+        </ul>
+    </div>
+
+    <div class="topic">
+        <h3>⭐ Important for Competitive Exams</h3>
+
+        <div class="important">
+            Focus on:
+
+            <ul>
+                <li>Constitutional dates</li>
+                <li>Fundamental Rights</li>
+                <li>Fundamental Duties</li>
+                <li>Parliament</li>
+                <li>President and Prime Minister</li>
+                <li>Supreme Court</li>
+                <li>Election system</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Competitive Exam Hub | All Rights Reserved
+</footer>
+
+</body>
+</html>

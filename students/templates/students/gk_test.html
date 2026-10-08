@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        General Knowledge Test | Competitive Exam Hub
+    </title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            background: linear-gradient(
+                135deg,
+                #1d4ed8,
+                #3b82f6
+            );
+
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+
+        .hero p {
+            font-size: 17px;
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+
+        /* =========================
+           TIMER
+        ========================= */
+
+        .timer-box {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+
+            background: white;
+
+            width: fit-content;
+
+            margin: 0 auto 25px;
+
+            padding: 14px 28px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 6px 20px rgba(0,0,0,0.12);
+
+            text-align: center;
+        }
+
+
+        .timer-title {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 4px;
+        }
+
+
+        #timer {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+
+        .timer-warning {
+            color: #dc2626 !important;
+        }
+
+
+        /* =========================
+           RESULT
+        ========================= */
+
+        .result {
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.10);
+        }
+
+
+        .result h2 {
+            color: #1d4ed8;
+            margin-bottom: 20px;
+            font-size: 26px;
+        }
+
+
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+
+        .percentage {
+            font-size: 22px;
+            margin: 8px 0 18px;
+            color: #4b5563;
+        }
+
+
+        .status {
+            display: inline-block;
+
+            padding: 10px 28px;
+
+            border-radius: 30px;
+
+            font-weight: bold;
+
+            font-size: 17px;
+        }
+
+
+        .pass {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+
+        .fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        .result-message {
+            margin-top: 18px;
+            color: #6b7280;
+        }
+
+
+        /* =========================
+           QUESTIONS
+        ========================= */
+
+        .question {
+            background: white;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 5px 18px rgba(0,0,0,0.07);
+        }
+
+
+        .question h3 {
+            margin-bottom: 18px;
+            font-size: 18px;
+        }
+
+
+        .option {
+            display: block;
+
+            padding: 12px 15px;
+
+            margin: 10px 0;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .option:hover {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+
+
+        .option input {
+            margin-right: 10px;
+        }
+
+
+        /* =========================
+           SUBMIT
+        ========================= */
+
+        .submit-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+
+        .submit-btn {
+            border: none;
+
+            background: #1d4ed8;
+
+            color: white;
+
+            padding: 15px 45px;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .submit-btn:hover {
+            background: #1e40af;
+        }
+
+
+        /* =========================
+           BACK
+        ========================= */
+
+        .back {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+
+        .back a {
+            text-decoration: none;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #111827;
+
+            color: #d1d5db;
+
+            text-align: center;
+
+            padding: 25px;
+
+            margin-top: 40px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 600px) {
+
+            nav {
+                padding: 15px 20px;
+            }
+
+
+            nav a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+
+            .question {
+                padding: 20px;
+            }
+
+
+            .timer-box {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav>
+
+        <div class="logo">
+
+            Competitive
+            <span>Exam Hub</span>
+
+        </div>
+
+
+        <div>
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+
+            <a href="{% url 'mock_tests' %}">
+                Mock Tests
+            </a>
+
+
+            <a href="{% url 'logout' %}">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero">
+
+        <h1>
+            🌍 General Knowledge Test
+        </h1>
+
+
+        <p>
+            Test your general knowledge and competitive exam preparation
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         MAIN
+    ========================= -->
+
+    <div class="container">
+
+
+        {% if score is None %}
+
+        <!-- TIMER -->
+
+        <div class="timer-box">
+
+            <div class="timer-title">
+                ⏱️ Time Remaining
+            </div>
+
+            <div id="timer">
+                05:00
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================
+             RESULT
+        ========================= -->
+
+        {% if score is not None %}
+
+        <div class="result">
+
+            <h2>
+                🎉 Test Completed!
+            </h2>
+
+
+            <div class="score">
+                {{ score }} / 5
+            </div>
+
+
+            <div class="percentage">
+
+                Percentage:
+                <strong>
+                    {{ percentage }}%
+                </strong>
+
+            </div>
+
+
+            {% if result_status == "PASS" %}
+
+                <div class="status pass">
+                    🟢 PASSED
+                </div>
+
+
+                <p class="result-message">
+
+                    Excellent work!
+                    Keep preparing for your competitive exams.
+
+                </p>
+
+            {% else %}
+
+                <div class="status fail">
+                    🔴 FAILED
+                </div>
+
+
+                <p class="result-message">
+
+                    Keep practicing.
+                    You can improve your score!
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+
+        <!-- =========================
+             TEST FORM
+        ========================= -->
+
+        {% if score is None %}
+
+        <form
+            method="POST"
+            id="testForm"
+        >
+
+            {% csrf_token %}
+
+
+
+            <!-- QUESTION 1 -->
+
+            <div class="question">
+
+                <h3>
+                    1. Who is known as the Father of the Indian Constitution?
+                </h3>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q1"
+                        value="a"
+                    >
+
+                    A. Mahatma Gandhi
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q1"
+                        value="b"
+                    >
+
+                    B. Dr. B. R. Ambedkar
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q1"
+                        value="c"
+                    >
+
+                    C. Jawaharlal Nehru
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q1"
+                        value="d"
+                    >
+
+                    D. Sardar Patel
+
+                </label>
+
+            </div>
+
+
+
+            <!-- QUESTION 2 -->
+
+            <div class="question">
+
+                <h3>
+                    2. What is the capital of India?
+                </h3>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q2"
+                        value="a"
+                    >
+
+                    A. Mumbai
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q2"
+                        value="b"
+                    >
+
+                    B. Bengaluru
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q2"
+                        value="c"
+                    >
+
+                    C. New Delhi
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q2"
+                        value="d"
+                    >
+
+                    D. Hyderabad
+
+                </label>
+
+            </div>
+
+
+
+            <!-- QUESTION 3 -->
+
+            <div class="question">
+
+                <h3>
+                    3. Which is the largest planet in our Solar System?
+                </h3>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q3"
+                        value="a"
+                    >
+
+                    A. Jupiter
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q3"
+                        value="b"
+                    >
+
+                    B. Earth
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q3"
+                        value="c"
+                    >
+
+                    C. Saturn
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q3"
+                        value="d"
+                    >
+
+                    D. Mars
+
+                </label>
+
+            </div>
+
+
+
+            <!-- QUESTION 4 -->
+
+            <div class="question">
+
+                <h3>
+                    4. Which is the national animal of India?
+                </h3>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q4"
+                        value="a"
+                    >
+
+                    A. Lion
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q4"
+                        value="b"
+                    >
+
+                    B. Elephant
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q4"
+                        value="c"
+                    >
+
+                    C. Leopard
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q4"
+                        value="d"
+                    >
+
+                    D. Bengal Tiger
+
+                </label>
+
+            </div>
+
+
+
+            <!-- QUESTION 5 -->
+
+            <div class="question">
+
+                <h3>
+                    5. Which is the highest civilian award in India?
+                </h3>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q5"
+                        value="a"
+                    >
+
+                    A. Bharat Ratna
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q5"
+                        value="b"
+                    >
+
+                    B. Padma Vibhushan
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q5"
+                        value="c"
+                    >
+
+                    C. Padma Bhushan
+
+                </label>
+
+
+                <label class="option">
+
+                    <input
+                        type="radio"
+                        name="q5"
+                        value="d"
+                    >
+
+                    D. Padma Shri
+
+                </label>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <div class="submit-area">
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+
+                    Submit Test 🚀
+
+                </button>
+
+            </div>
+
+        </form>
+
+        {% endif %}
+
+
+
+        <!-- BACK -->
+
+        <div class="back">
+
+            <a href="{% url 'mock_tests' %}">
+                ← Back to Mock Tests
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+            © 2026 Competitive Exam Hub
+        </p>
+
+        <p>
+            Learn • Practice • Improve • Succeed
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         TIMER JAVASCRIPT
+    ========================= -->
+
+    {% if score is None %}
+
+    <script>
+
+        let timeLeft = 5 * 60;
+
+        const timer =
+            document.getElementById("timer");
+
+        const form =
+            document.getElementById("testForm");
+
+
+        const countdown =
+            setInterval(function () {
+
+                let minutes =
+                    Math.floor(timeLeft / 60);
+
+                let seconds =
+                    timeLeft % 60;
+
+
+                seconds =
+                    seconds < 10
+                    ? "0" + seconds
+                    : seconds;
+
+
+                timer.textContent =
+                    minutes + ":" + seconds;
+
+
+                /* WARNING */
+
+                if (timeLeft <= 30) {
+
+                    timer.classList.add(
+                        "timer-warning"
+                    );
+
+                }
+
+
+                /* TIME OVER */
+
+                if (timeLeft <= 0) {
+
+                    clearInterval(countdown);
+
+                    timer.textContent =
+                        "00:00";
+
+                    alert(
+                        "⏰ Time is over! Your test will be submitted."
+                    );
+
+                    form.submit();
+
+                }
+
+
+                timeLeft--;
+
+            }, 1000);
+
+    </script>
+
+    {% endif %}
+
+</body>
+
+</html>

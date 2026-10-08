@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Material - Competitive Exam Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: #08a9c7;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 7px;
+        }
+
+        header p {
+            font-size: 15px;
+        }
+
+        /* MAIN */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* TOP */
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .top-section h2 {
+            color: #087ea4;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            background: #087ea4;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .dashboard-btn:hover {
+            background: #05657f;
+        }
+
+        /* SUBJECT GRID */
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* SUBJECT CARD */
+        .subject-card {
+            background: white;
+            padding: 25px 18px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .subject-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .subject-card h3 {
+            color: #087ea4;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .subject-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .study-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #08a9c7;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .study-btn:hover {
+            background: #087ea4;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 40px;
+            background: #087ea4;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .subject-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 550px) {
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-section {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>📚 Study Material</h1>
+        <p>Competitive Exam Hub</p>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+
+        <div class="top-section">
+
+            <h2>Choose a Subject</h2>
+
+            <a href="{% url 'dashboard' %}" class="dashboard-btn">
+                ← Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="subject-grid">
+
+
+            <!-- GENERAL KNOWLEDGE -->
+            <div class="subject-card">
+
+                <div class="subject-icon">🌎</div>
+
+                <h3>General Knowledge</h3>
+
+                <p>
+                    Learn important general awareness
+                    and GK topics.
+                </p>
+
+                <a href="{% url 'gk_material' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- INDIAN HISTORY -->
+            <div class="subject-card">
+
+                <div class="subject-icon">🏛️</div>
+
+                <h3>Indian History</h3>
+
+                <p>
+                    Study ancient, medieval and modern
+                    Indian history.
+                </p>
+
+                <a href="{% url 'indian_history' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- GEOGRAPHY -->
+            <div class="subject-card">
+
+                <div class="subject-icon">🌍</div>
+
+                <h3>Geography</h3>
+
+                <p>
+                    Learn Indian and world geography,
+                    rivers, mountains and more.
+                </p>
+
+                <a href="{% url 'geography' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- INDIAN POLITY -->
+            <div class="subject-card">
+
+                <div class="subject-icon">⚖️</div>
+
+                <h3>Indian Polity</h3>
+
+                <p>
+                    Study the Indian Constitution,
+                    government and political system.
+                </p>
+
+                <a href="{% url 'indian_polity' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- MATHEMATICS -->
+            <div class="subject-card">
+
+                <div class="subject-icon">➗</div>
+
+                <h3>Mathematics</h3>
+
+                <p>
+                    Practice arithmetic, percentages,
+                    averages and aptitude.
+                </p>
+
+                <a href="{% url 'mathematics' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- REASONING -->
+            <div class="subject-card">
+
+                <div class="subject-icon">🧠</div>
+
+                <h3>Reasoning</h3>
+
+                <p>
+                    Improve logical thinking and
+                    analytical reasoning skills.
+                </p>
+
+                <a href="{% url 'reasoning' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- CURRENT AFFAIRS -->
+            <div class="subject-card">
+
+                <div class="subject-icon">📰</div>
+
+                <h3>Current Affairs</h3>
+
+                <p>
+                    Learn important current events and
+                    general awareness topics.
+                </p>
+
+                <a href="{% url 'current_affairs' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+            <!-- COMPUTER KNOWLEDGE -->
+            <div class="subject-card">
+
+                <div class="subject-icon">💻</div>
+
+                <h3>Computer Knowledge</h3>
+
+                <p>
+                    Learn computer basics, hardware,
+                    software and internet concepts.
+                </p>
+
+                <a href="{% url 'computer_knowledge' %}" class="study-btn">
+                    Study Now
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 Competitive Exam Hub | All Rights Reserved
+    </footer>
+
+</body>
+</html>

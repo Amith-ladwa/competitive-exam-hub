@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian History Test | Competitive Exam Hub">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        nav {
+            background: #111827;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #92400e, #f59e0b);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .timer-box {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: white;
+            width: fit-content;
+            margin: 0 auto 25px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+
+        .timer-title {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        #timer {
+            font-size: 30px;
+            font-weight: bold;
+            color: #92400e;
+        }
+
+        .timer-warning {
+            color: #dc2626 !important;
+        }
+
+        .result {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.10);
+        }
+
+        .result h2 {
+            color: #92400e;
+            margin-bottom: 18px;
+        }
+
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .percentage {
+            font-size: 21px;
+            margin: 10px 0 18px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .pass {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .fail {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .question {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+
+        .question h3 {
+            margin-bottom: 18px;
+        }
+
+        .option {
+            display: block;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 1px solid #d1d5db;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #fffbeb;
+            border-color: #f59e0b;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .submit-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .submit-btn {
+            border: none;
+            background: #92400e;
+            color: white;
+            padding: 15px 45px;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .back {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .back a {
+            color: #92400e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            nav a {
+                margin-left: 8px;
+                font-size: 12px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .timer-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">
+        Competitive <span>Exam Hub</span>
+    </div>
+
+    <div>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'mock_tests' %}">Mock Tests</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>🏛️ Indian History Test</h1>
+    <p>Test your knowledge of Indian History</p>
+</section>
+
+<div class="container">
+
+    {% if score is None %}
+    <div class="timer-box">
+        <div class="timer-title">⏱️ Time Remaining</div>
+        <div id="timer">05:00</div>
+    </div>
+    {% endif %}
+
+    {% if score is not None %}
+    <div class="result">
+
+        <h2>🎉 Test Completed!</h2>
+
+        <div class="score">
+            {{ score }} / 5
+        </div>
+
+        <div class="percentage">
+            Percentage: <strong>{{ percentage }}%</strong>
+        </div>
+
+        {% if result_status == "PASS" %}
+            <div class="status pass">🟢 PASSED</div>
+        {% else %}
+            <div class="status fail">🔴 FAILED</div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+    {% if score is None %}
+    <form method="POST" id="testForm">
+
+        {% csrf_token %}
+
+        <div class="question">
+            <h3>1. Who founded the Maurya Empire?</h3>
+
+            <label class="option">
+                <input type="radio" name="q1" value="a">
+                A. Ashoka
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="b">
+                B. Chandragupta Maurya
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="c">
+                C. Bindusara
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q1" value="d">
+                D. Harsha
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>2. Who built the Taj Mahal?</h3>
+
+            <label class="option">
+                <input type="radio" name="q2" value="a">
+                A. Akbar
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="b">
+                B. Shah Jahan
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="c">
+                C. Aurangzeb
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q2" value="d">
+                D. Babur
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>3. Who was the first President of the Indian National Congress?</h3>
+
+            <label class="option">
+                <input type="radio" name="q3" value="a">
+                A. W. C. Bonnerjee
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="b">
+                B. Dadabhai Naoroji
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="c">
+                C. Mahatma Gandhi
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q3" value="d">
+                D. Jawaharlal Nehru
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>4. In which year was the Quit India Movement launched?</h3>
+
+            <label class="option">
+                <input type="radio" name="q4" value="a">
+                A. 1930
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="b">
+                B. 1935
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="c">
+                C. 1942
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q4" value="d">
+                D. 1947
+            </label>
+        </div>
+
+        <div class="question">
+            <h3>5. Who gave the slogan "Do or Die"?</h3>
+
+            <label class="option">
+                <input type="radio" name="q5" value="a">
+                A. Mahatma Gandhi
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q5" value="b">
+                B. Subhas Chandra Bose
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q5" value="c">
+                C. Bhagat Singh
+            </label>
+
+            <label class="option">
+                <input type="radio" name="q5" value="d">
+                D. Sardar Patel
+            </label>
+        </div>
+
+        <div class="submit-area">
+            <button type="submit" class="submit-btn">
+                Submit Test 🚀
+            </button>
+        </div>
+
+    </form>
+    {% endif %}
+
+    <div class="back">
+        <a href="{% url 'mock_tests' %}">
+            ← Back to Mock Tests
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 Competitive Exam Hub</p>
+    <p>Learn • Practice • Improve • Succeed</p>
+</footer>
+
+
+{% if score is None %}
+<script>
+
+    let timeLeft = 5 * 60;
+
+    const timer = document.getElementById("timer");
+    const form = document.getElementById("testForm");
+
+    const countdown = setInterval(function () {
+
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+
+        seconds = seconds < 10
+            ? "0" + seconds
+            : seconds;
+
+        timer.textContent =
+            minutes + ":" + seconds;
+
+        if (timeLeft <= 30) {
+            timer.classList.add("timer-warning");
+        }
+
+        if (timeLeft <= 0) {
+
+            clearInterval(countdown);
+
+            timer.textContent = "00:00";
+
+            alert(
+                "⏰ Time is over! Your test will be submitted."
+            );
+
+            form.submit();
+        }
+
+        timeLeft--;
+
+    }, 1000);
+
+</script>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ exam.exam_name }} | Competitive Exam Hub
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f7fb;
+
+            color: #1f2937;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+
+            background: #111827;
+
+            color: white;
+
+            padding: 18px 30px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+
+        .brand {
+
+            font-size: 22px;
+
+            font-weight: bold;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 10px;
+        }
+
+
+        .nav-links a {
+
+            color: white;
+
+            text-decoration: none;
+
+            background: #2563eb;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+        }
+
+
+        .nav-links a:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        /* CONTAINER */
+
+        .container {
+
+            max-width: 950px;
+
+            margin: 35px auto;
+
+            padding: 0 20px;
+        }
+
+
+        /* BACK BUTTON */
+
+        .back-btn {
+
+            display: inline-block;
+
+            margin-bottom: 20px;
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+
+        .back-btn:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* HEADER CARD */
+
+        .exam-header {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.08);
+
+            margin-bottom: 22px;
+        }
+
+
+        .exam-header h1 {
+
+            margin-top: 0;
+
+            margin-bottom: 12px;
+
+            color: #111827;
+
+            font-size: 30px;
+        }
+
+
+        .category {
+
+            display: inline-block;
+
+            background: #dbeafe;
+
+            color: #1d4ed8;
+
+            padding: 7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+
+        .organization {
+
+            color: #4b5563;
+
+            font-size: 16px;
+        }
+
+
+        /* INFORMATION GRID */
+
+        .info-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .info-card {
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.07);
+        }
+
+
+        .info-card .icon {
+
+            font-size: 28px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .info-card h3 {
+
+            margin: 0 0 7px;
+
+            font-size: 15px;
+
+            color: #6b7280;
+        }
+
+
+        .info-card p {
+
+            margin: 0;
+
+            font-weight: bold;
+
+            color: #111827;
+        }
+
+
+        /* CONTENT CARDS */
+
+        .content-card {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,0.08);
+
+            margin-bottom: 22px;
+        }
+
+
+        .content-card h2 {
+
+            margin-top: 0;
+
+            color: #111827;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+            padding-bottom: 12px;
+        }
+
+
+        .content {
+
+            white-space: pre-line;
+
+            line-height: 1.7;
+
+            color: #4b5563;
+        }
+
+
+        /* OFFICIAL LINK */
+
+        .official-btn {
+
+            display: inline-block;
+
+            background: #2563eb;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 20px;
+
+            border-radius: 8px;
+
+            font-weight: bold;
+        }
+
+
+        .official-btn:hover {
+
+            background: #1d4ed8;
+        }
+
+
+        .no-link {
+
+            color: #6b7280;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 750px) {
+
+            .info-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .exam-header h1 {
+
+                font-size: 24px;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+
+                padding: 15px;
+
+                flex-direction: column;
+
+                gap: 12px;
+
+            }
+
+
+            .brand {
+
+                font-size: 19px;
+
+            }
+
+
+            .container {
+
+                margin: 20px auto;
+
+                padding: 0 12px;
+
+            }
+
+
+            .exam-header,
+            .content-card {
+
+                padding: 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        🎓 Competitive Exam Hub
+
+    </div>
+
+
+    <div class="nav-links">
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+
+        <a href="{% url 'exams' %}">
+            All Exams
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<div class="container">
+
+
+    <!-- BACK -->
+
+    <a
+        href="{% url 'exams' %}"
+        class="back-btn"
+    >
+        ← Back to Exams
+    </a>
+
+
+
+    <!-- EXAM HEADER -->
+
+    <div class="exam-header">
+
+        <span class="category">
+
+            {{ exam.category }}
+
+        </span>
+
+
+        <h1>
+
+            {{ exam.exam_name }}
+
+        </h1>
+
+
+        <div class="organization">
+
+            🏢
+
+            <strong>
+                Conducting Organization:
+            </strong>
+
+            {{ exam.organization }}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- IMPORTANT DATES -->
+
+    <div class="info-grid">
+
+
+        <div class="info-card">
+
+            <div class="icon">
+                🟢
+            </div>
+
+
+            <h3>
+                Application Starts
+            </h3>
+
+
+            <p>
+
+                {% if exam.application_start %}
+
+                    {{ exam.application_start|date:"d M Y" }}
+
+                {% else %}
+
+                    Not Available
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="icon">
+                🔴
+            </div>
+
+
+            <h3>
+                Application Ends
+            </h3>
+
+
+            <p>
+
+                {% if exam.application_end %}
+
+                    {{ exam.application_end|date:"d M Y" }}
+
+                {% else %}
+
+                    Not Available
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <div class="icon">
+                📝
+            </div>
+
+
+            <h3>
+                Exam Date
+            </h3>
+
+
+            <p>
+
+                {% if exam.exam_date %}
+
+                    {{ exam.exam_date|date:"d M Y" }}
+
+                {% else %}
+
+                    To Be Announced
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ELIGIBILITY -->
+
+    <div class="content-card">
+
+        <h2>
+            🎓 Eligibility
+        </h2>
+
+
+        <div class="content">
+
+            {{ exam.eligibility }}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SYLLABUS -->
+
+    <div class="content-card">
+
+        <h2>
+            📚 Syllabus
+        </h2>
+
+
+        <div class="content">
+
+            {{ exam.syllabus }}
+
+        </div>
+
+    </div>
+
+
+
+    <!-- EXAM PATTERN -->
+
+    <div class="content-card">
+
+        <h2>
+            📋 Exam Pattern
+        </h2>
+
+
+        {% if exam.exam_pattern %}
+
+            <div class="content">
+
+                {{ exam.exam_pattern }}
+
+            </div>
+
+        {% else %}
+
+            <p class="no-link">
+
+                Exam pattern information
+                is not available yet.
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+
+    <!-- OFFICIAL WEBSITE -->
+
+    <div class="content-card">
+
+        <h2>
+            🌐 Official Website
+        </h2>
+
+
+        {% if exam.official_link %}
+
+            <p>
+                Visit the official website
+                for the latest notification,
+                application and updates.
+            </p>
+
+
+            <a
+                href="{{ exam.official_link }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="official-btn"
+            >
+                Visit Official Website →
+            </a>
+
+        {% else %}
+
+            <p class="no-link">
+
+                Official website link
+                is not available yet.
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
