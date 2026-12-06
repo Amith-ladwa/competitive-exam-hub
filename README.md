@@ -1,5 +1,10 @@
 # Competitive Exam Hub
 
+Building AI course project
+
+## Summary
+
+Competitive Exam Hub helps students prepare for competitive examinations using organised study materials, practice tests and personalised learning recommendations.
 About the Project
 
 Competitive Exam Hub is a web-based application developed to help students prepare for various competitive examinations.
